@@ -1,0 +1,7 @@
+{
+  "info": {"name": "Idempotent Transaction Service", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name": "Process Transactions", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "http://localhost:8080/api/transactions/process", "body": {"mode":"raw", "raw":"[{\"transactionId\":\"TXN-2001\",\"requestId\":\"REQ-1\",\"accountId\":\"ACC-101\",\"transactionType\":\"CREDIT\",\"amount\":100,\"currency\":\"INR\",\"sequenceNumber\":1,\"simulateFailure\":false}]"}}},
+    {"name": "Get Summary", "request": {"method": "GET", "url": "http://localhost:8080/api/transactions/summary"}}
+  ]
+}
