@@ -1,0 +1,87 @@
+Create a complete Spring Boot 3 Java 17 project named idempotent-transaction-service.
+
+Build an idempotent background transaction processing service for an FDE assessment.
+
+Requirements:
+1. Expose REST API:
+   POST /api/transactions/process
+   GET /api/transactions/summary
+
+2. Input should accept a list of transaction requests with:
+   transactionId
+   requestId
+   accountId
+   transactionType CREDIT/DEBIT
+   amount
+   currency
+   sequenceNumber
+   simulateFailure
+
+3. Validate mandatory fields:
+   transactionId, requestId, accountId, transactionType, amount > 0.
+   Invalid records should be marked FAILED and should not stop the batch.
+
+4. Implement idempotency:
+   Use transactionId and requestId to detect duplicates.
+   Duplicate transactions must be marked DUPLICATE and must not be processed twice.
+
+5. Implement background processing:
+   Use BlockingQueue or ExecutorService.
+   Controller should accept requests and queue valid transactions.
+   Worker should process transactions in the background.
+
+6. Implement transaction lifecycle:
+   RECEIVED, QUEUED, PROCESSING, PROCESSED, DUPLICATE, FAILED, RETRY_PENDING, PENDING_OUT_OF_ORDER.
+
+7. Implement retry:
+   Configurable max retry count using application.properties.
+   Simulate transient failure when simulateFailure=true.
+   Retry must not create duplicate side effects.
+   After max retries, mark FAILED.
+
+8. Implement out-of-order handling:
+   Use sequenceNumber per accountId.
+   If sequence is not expected, mark PENDING_OUT_OF_ORDER.
+   When missing earlier sequence arrives, process pending records in order.
+
+9. Use in-memory repository:
+   ConcurrentHashMap for transactions.
+   Map for requestId.
+   Map for last processed sequence per account.
+
+10. Add logging using Slf4j.
+
+11. Add global exception handler using @RestControllerAdvice.
+
+12. Add unit tests using JUnit 5:
+   valid transaction
+   duplicate transaction
+   invalid transaction
+   retry success
+   retry failure
+   out-of-order transaction
+   processing summary
+
+13. Add README.md with:
+   project overview
+   architecture diagram
+   how to run
+   sample request
+   sample response
+   idempotency explanation
+   duplicate handling
+   retry explanation
+   out-of-order strategy
+   AI usage section
+   production improvements
+
+Use clean package structure:
+controller
+dto
+model
+repository
+service
+exception
+config
+
+Generate complete code with pom.xml, application.properties, tests, and README.
